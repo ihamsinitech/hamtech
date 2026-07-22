@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Hamsini Technologies</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .glass-wrapper {
+      min-height: 100vh;
+      padding: 20px;
+      backdrop-filter: blur(15px);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px 20px;
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    header a:hover {
+      color: #00cfff;
+    }
+
+    /* About Us Section */
+    .about-us-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-us-container {
+      max-width: 900px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .about-title {
+      font-size: 32px;
+      color: #0d1172;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .about-description {
+      font-size: 16px;
+      line-height: 1.7;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    /* Leadership Glass Container - Vertical Stack - ORIGINAL SIZE */
+    .leadership-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .leadership-container {
+      max-width: 1200px;
+      /* Original size */
+      width: 100%;
+      padding: 30px;
+      /* Original size */
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .leadership-title {
+      font-size: 32px;
+      /* Original size */
+      color: white;
+      margin-bottom: 30px;
+      /* Original size */
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .leadership-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      /* Original size */
+    }
+
+    .leadership-member {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      padding: 30px;
+      /* Original size */
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      max-width: 600px;
+      /* Original size */
+      width: 100%;
+    }
+
+    .leadership-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .leadership-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 5px solid black;
+    }
+
+    /* Special styling only for the second profile (Advit logo) */
+    .leadership-member:nth-child(2) .leadership-photo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      background-color: white;
+      padding: 10px;
+      border: 4px solid black;
+    }
+
+    .leadership-name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0d1172;
+      margin-bottom: 8px;
+    }
+
+    .leadership-role {
+      font-size: 18px;
+      color: black;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .leadership-description {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .leadership-button {
+      background-color: #0d1172;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      display: inline-block;
+    }
+
+    .leadership-button:hover {
+      background-color: #00cfff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Team Glass Container - Single Line Layout - UNCHANGED */
+    .team-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .team-container {
+      max-width: 1400px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .team-title {
+      font-size: 32px;
+      color: #0d1172;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .team-single-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .team-member {
+      flex: 1 1 calc(20% - 20px);
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      display: flex;
+      flex-direction: column;
+
+      min-height: 380px;
+      height: auto;
+    }
+
+
+
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .member-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      border: 4px solid black;
+    }
+
+    .member-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0d1172;
+      margin-bottom: 5px;
+    }
+
+    .member-role {
+      font-size: 14px;
+      color: black;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .member-description {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .team-single-line {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      .team-member {
+        flex: 0 1 calc(50% - 25px);
+        min-width: 280px;
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .team-single-line {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .team-member {
+        width: 100%;
+        max-width: 400px;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-section {
+        height: 200px;
+      }
+
+      .hero-glass {
+        font-size: 20px;
+        padding: 0 15px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px;
+      }
+
+      header div {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        width: 100%;
+      }
+
+      header a {
+        display: block;
+        width: 100%;
+        font-size: 16px;
+        padding: 6px 0;
+      }
+
+      .leadership-member {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glass-wrapper">
+    <!-- Header -->
+    <header>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="index.html">
+          <img src="whats.png" style="width: 30px; height: 30px;" alt="Hamsini Tech Solutions Logo" />
+        </a>
+        <strong>Hamsini Tech Solutions</strong>
+      </div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="newBatches.html">New Batches</a>
+        <a href="hire.html">Hire From Us</a>
+      </div>
+    </header>
+
+
+    <!-- About Us Section -->
+    <section class="about-us-section">
+      <div class="about-us-container">
+        <h2 class="about-title">About Us</h2>
+        <p class="about-description">
+          Hamsini Technologies is a premier software training institute committed to empowering students and
+          professionals with cutting-edge industry-relevant skills. Our expert faculty and comprehensive curriculum
+          ensure learners stay competitive in the dynamic IT landscape.
+        </p>
+        <p class="about-description">
+          We specialize in Full Stack Development, Java, Python, Data Science, Cloud Computing, and DevOps. Our programs
+          feature hands-on projects, real-world scenarios, certification guidance, and dedicated placement assistance.
+        </p>
+        <p class="about-description">
+          Choose Hamsini Technologies to launch your IT career with confidence, comprehensive support, and
+          industry-aligned education.
+        </p>
+      </div>
+    </section>
+
+    <!-- Leadership Glass Container - Vertical Stack with Original Size -->
+    <section class="leadership-section">
+      <div class="leadership-container">
+        <h2 class="leadership-title">Our Leadership</h2>
+        <div class="leadership-stack">
+          <div class="leadership-member">
+            <img src="md1.jpeg" alt="naresh goud" class="leadership-photo">
+            <h3 class="leadership-name"> M.Naresh Goud</h3>
+            <p class="leadership-role">Managing Director </br>
+              of Hamsini Tech Solutions</p>
+            <p class="leadership-description">A visionary leader with 13+ years in IT industry, Manikanta drives our
+              strategic direction and ensures exceptional learning outcomes through innovative teaching methodologies
+              and industry partnerships.</p>
+          </div>
+
+          <div class="leadership-member">
+            <img src="Advit.png" alt="Advit Software Solutions" class="leadership-photo">
+            <h3 class="leadership-name">Advit Software Solutions</h3>
+            <p class="leadership-description">We are one of the partners of Advit Software Solutions, collaborating to
+              provide industry expertise and real-world project exposure that enhances our training programs with
+              current market practices and emerging technologies.</p>
+            <a href="https://www.advitsoft.com/" target="_blank" rel="noopener noreferrer">
+              <button class="leadership-button">Visit Partner Website</button>
+            </a>
+          </div>
+
+          <div class="leadership-member">
+            <img src="vamsi.jpeg" alt="Vamshidhar" class="leadership-photo">
+            <h3 class="leadership-name">P.Vamshidhar</h3>
+            <p class="leadership-role">CEO </br>
+              of Hamsini Tech Solutions</p>
+            <p class="leadership-description">Vamshidhar spearheads our operational excellence, ensuring our curriculum
+              remains aligned with evolving industry demands while fostering an environment of innovation and continuous
+              improvement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Glass Container - Single Line Layout - UNCHANGED -->
+    <section class="team-section">
+      <div class="team-container">
+        <h2 class="team-title">Our Expert Team</h2>
+
+        <div class="team-single-line">
+
+          <div class="team-member">
+            <img src="aruna3.jpeg" alt="Aruna" class="member-photo">
+            <h3 class="member-name"> R.Aruna</h3>
+            <p class="member-role">HR Manager </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">Aruna oversees talent management and career placement services, ensuring our
+              students secure rewarding positions in top IT companies through personalized guidance and industry
+              connections.</p>
+          </div>
+
+          <!-- <div class="team-member">
+            <img src="Leader.jpg" alt="Vamshidhar" class="member-photo">
+            <h3 class="member-name"> P.Vamshidhar</h3>
+            <p class="member-role"> Project leader </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">Leading our development training programs, Vamshidhar brings extensive
+              experience in software engineering and system architecture. He specializes in creating immersive learning
+              experiences that transform students into proficient developers capable of delivering robust, scalable
+              solutions across multiple technology stacks.</p>
+          </div> -->
+
+          <div class="team-member">
+            <img src="lavanya-image.jpg" alt="Lavanya" class="member-photo">
+            <h3 class="member-name">G.Lavanya</h3>
+            <p class="member-role">Junior Software Developer </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">Lavanya contributes to our development initiatives with strong front-end
+              technology skills and assists in creating engaging learning materials that enhance student comprehension
+              and engagement.</p>
+          </div>
+
+          <div class="team-member">
+            <img src="ranadeep.jpg" alt="Ranadeep" class="member-photo">
+            <h3 class="member-name">Ranadeep</h3>
+            <p class="member-role">Cyber Security Trainer </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">Ranadeep delivers comprehensive cybersecurity training with specialization in
+              ethical hacking, network security protocols, and Security Operations Center (SOC) operations for
+              enterprise protection.</p>
+          </div>
+
+          <div class="team-member">
+            <img src="kavitha2.jpeg" alt="Kavitha" class="member-photo">
+            <h3 class="member-name">E.Kavitha</h3>
+            <p class="member-role">Junior Security Analyst </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">Kavitha supports our cybersecurity initiatives with analytical skills in
+              threat detection and security monitoring, contributing to the development of robust security training
+              modules.</p>
+          </div>
+
+
+          <div class="team-member">
+            <img src="achall.jpeg" alt="Achal Tukaram Giradkar" class="member-photo">
+            <h3 class="member-name">Achal Tukaram Giradkar</h3>
+            <p class="member-role">Intern Software Assosiate </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">
+              Achal contributes to software development tasks by assisting in coding, debugging, and testing application
+              modules. As an Intern Software Associate, he actively learns industry practices while supporting the team
+              in building efficient and reliable software solutions.
+            </p>
+          </div>
+
+          <div class="team-member">
+            <img src="manoj.jpeg" alt="manoj" class="member-photo">
+            <h3 class="member-name">B.Manoj</h3>
+            <p class="member-role">Intern Software Assosiate </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">
+              Manoj contributes to software development tasks by assisting in coding, debugging, and testing application
+              modules. As an Intern Software Associate, he actively learns industry practices while supporting the team
+              in building efficient and reliable software solutions.
+            </p>
+          </div>
+
+          <div class="team-member">
+            <img src="akshaya.jpeg" alt="Akshaya" class="member-photo">
+            <h3 class="member-name">Akshaya</h3>
+            <p class="member-role">Intern Software Assosiate </br>
+              of Hamsini Tech Solutions
+            </p>
+            <p class="member-description">
+              Akshaya contributes to software development tasks by assisting in coding, debugging, and testing application
+              modules. As an Intern Software Associate, he actively learns industry practices while supporting the team
+              in building efficient and reliable software solutions.
+            </p>
+          </div>
+
+
+
+
+        </div>
+      </div>
+  </div>
+  </section>
+  </div>
+</body>
+
+</html>
+
+ 

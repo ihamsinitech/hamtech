@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events - Hamsini Tech Solutions</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1950&q=80")
+                  no-repeat center center/cover;
+      backdrop-filter: blur(6px);
+    }
+
+    header {
+      background: rgba(0, 11, 36, 0.5);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    header a:hover {
+      color: #00b7ff;
+    }
+
+    .events-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .events-title {
+      color: white;
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    /* Folder Styles */
+    .folder-container {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .folder-header:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .folder-icon {
+      font-size: 24px;
+      margin-right: 15px;
+      transition: transform 0.3s ease;
+      color: orange;
+    }
+
+    .folder-icon.expanded {
+      transform: rotate(90deg);
+    }
+
+    .folder-info {
+      flex-grow: 1;
+    }
+
+    .folder-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .folder-stats {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .folder-content {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .folder-content.expanded {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Image Grid Styles */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .image-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      aspect-ratio: 1;
+    }
+
+    .image-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .image-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .image-preview:hover {
+      transform: scale(1.05);
+    }
+
+    .no-media {
+      color: white;
+      text-align: center;
+      padding: 40px;
+      grid-column: 1 / -1;
+    }
+
+    /* Video item styles */
+    .video-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      aspect-ratio: 1;
+    }
+
+    .video-preview {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .video-icon {
+      font-size: 40px;
+      color: white;
+    }
+
+    /* Loading State */
+    .loading {
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,0,0,0.1);
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      header a {
+        margin: 10px 10px;
+        font-size: 14px;
+      }
+
+      .events-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .folder-container {
+        padding: 15px;
+        margin: 15px 20px;
+      }
+
+      .images-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px !important;
+      }
+
+      .image-item,
+      .video-item {
+        aspect-ratio: 1;
+      }
+
+      .folder-name {
+        font-size: 16px;
+      }
+
+      .folder-stats {
+        font-size: 12px;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      .images-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .folder-header {
+        padding: 12px;
+      }
+
+      .folder-icon {
+        font-size: 20px;
+        margin-right: 10px;
+      }
+
+      .events-title {
+        font-size: 22px;
+      }
+    }
+
+    /* Medium tablets */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .images-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+    }
+
+    /* Add these styles to your existing CSS */
+
+    /* Month folder styling */
+    .folder-container:not(.folder-container .folder-container) .folder-header {
+      background: rgba(0, 50, 100, 0.3);
+      border-left: 4px solid #00b7ff;
+    }
+
+    /* Event folder styling */
+    .folder-container .folder-container .folder-header {
+      background: rgba(0, 100, 50, 0.2);
+      border-left: 4px solid #4CAF50;
+    }
+
+    /* Month icon color */
+    .folder-container:not(.folder-container .folder-container) .folder-icon {
+      color: #00b7ff;
+    }
+
+    /* Event icon color */
+    .folder-container .folder-container .folder-icon {
+      color: #4CAF50;
+    }
+
+    /* Add this to events.html CSS for smaller event folders */
+    .folder-container .folder-container {
+      margin: 10px 5px !important;
+      padding: 10px 15px !important;
+      width: 95% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .folder-container .folder-container .folder-header {
+      padding: 8px 12px !important;
+    }
+
+    .folder-container .folder-container .folder-name {
+      font-size: 14px !important;
+    }
+
+    .folder-container .folder-container .folder-stats {
+      font-size: 12px !important;
+    }
+
+    /* Make nested folder content appear indented */
+    .folder-container .folder-container .folder-content {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    /* Collapse/expand indicators */
+    .folder-header::after {
+      content: '\f054'; /* FontAwesome chevron-right */
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-left: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .folder-header:hover::after {
+      color: #00b7ff;
+    }
+
+    .folder-content.expanded + .folder-header::after {
+      transform: rotate(90deg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div><strong>Hamsini Tech Solutions</strong></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="newBatches.html">New Batches</a>
+      <a href="hire.html">Hire From Us</a>
+    </div>
+  </header>
+
+  <div class="events-container">
+    <h1 class="events-title">Our Events Gallery</h1>
+
+    <div id="foldersContainer">
+      <div class="loading">Loading media files...</div>
+    </div>
+  </div>
+
+  <script>
+  // Load and organize media files into folders
+  async function loadMediaFiles() {
+    try {
+      console.log('Loading media files from API...');
+      const response = await fetch('https://www.hamsinitechsolutions.com/api/admin/media');
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const mediaItems = await response.json();
+      console.log('Total media items loaded:', mediaItems.length);
+      
+      const foldersContainer = document.getElementById('foldersContainer');
+      
+      if (mediaItems.length === 0) {
+        foldersContainer.innerHTML = '<div class="no-media">No media files available.</div>';
+        return;
+      }
+
+      // Include both 'image' and 'auto' types
+      const itemsToShow = mediaItems.filter(item => 
+        item.type === 'image' || item.type === 'auto'
+      );
+
+      console.log('Items to show after filtering:', itemsToShow.length);
+
+      if (itemsToShow.length === 0) {
+        foldersContainer.innerHTML = `
+          <div class="no-media">
+            No images available. 
+          </div>`;
+        return;
+      }
+
+      // Group by month only initially
+      const monthFolders = {};
+      
+      itemsToShow.forEach(item => {
+        const date = new Date(item.uploadDate);
+        const monthYear = date.toLocaleString('default', { 
+          month: 'long', 
+          year: 'numeric' 
+        });
+        
+        if (!monthFolders[monthYear]) {
+          monthFolders[monthYear] = [];
+        }
+        
+        monthFolders[monthYear].push(item);
+      });
+      
+      // Sort months by date (newest first)
+      const sortedMonths = {};
+      Object.keys(monthFolders)
+        .sort((a, b) => new Date(b) - new Date(a))
+        .forEach(monthYear => {
+          sortedMonths[monthYear] = monthFolders[monthYear];
+        });
+
+      // Generate HTML with only month folders initially
+      foldersContainer.innerHTML = Object.keys(sortedMonths).map(monthYear => {
+        const monthItems = sortedMonths[monthYear];
+        const monthFolderId = monthYear.replace(/\s+/g, '-').toLowerCase();
+        
+        // Group items by event within this month (for display after click)
+        const eventGroups = {};
+        monthItems.forEach(item => {
+          const eventName = item.eventName || 'General';
+          if (!eventGroups[eventName]) {
+            eventGroups[eventName] = [];
+          }
+          eventGroups[eventName].push(item);
+        });
+        
+        return `
+          <div class="folder-container">
+            <div class="folder-header" onclick="toggleFolder('${monthFolderId}')">
+              <div class="folder-icon"><i class="fas fa-calendar-alt"></i></div>
+              <div class="folder-info">
+                <div class="folder-name">${monthYear}</div>
+                <div class="folder-stats">${Object.keys(eventGroups).length} events, ${monthItems.length} images</div>
+              </div>
+            </div>
+            <div class="folder-content" id="${monthFolderId}">
+              ${Object.keys(eventGroups).map(eventName => {
+                const eventItems = eventGroups[eventName];
+                const eventFolderId = monthFolderId + '-' + eventName.replace(/\s+/g, '-').toLowerCase();
+                
+                return `
+                  <div class="folder-container" style="margin: 8px 0; background: rgba(255,255,255,0.08); padding: 10px; width: 95%;">
+                    <div class="folder-header" onclick="toggleFolder('${eventFolderId}')" style="padding: 8px 10px;">
+                      <div class="folder-icon"><i class="fas fa-folder"></i></div>
+                      <div class="folder-info">
+                        <div class="folder-name" style="font-size: 14px;">${eventName}</div>
+                        <div class="folder-stats" style="font-size: 11px;">${eventItems.length} images</div>
+                      </div>
+                    </div>
+                    <div class="folder-content" id="${eventFolderId}" style="margin-top: 8px;">
+                      <div class="images-grid">
+                        ${eventItems.map(item => `
+                          <div class="image-item">
+                            <img src="https://www.hamsinitechsolutions.com/uploads/${item.fileName}" 
+                                 class="image-preview" 
+                                 alt="${item.title}"
+                                 onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/333/fff?text=Image+Error';">
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      
+    } catch (error) {
+      console.error('Error loading media:', error);
+      document.getElementById('foldersContainer').innerHTML = 
+        '<div class="error-message">Error loading media files.</div>';
+    }
+  }
+
+  // Toggle folder expand/collapse
+  function toggleFolder(folderId) {
+    const folderContent = document.getElementById(folderId);
+    if (folderContent) {
+      folderContent.classList.toggle('expanded');
+      const folderIcon = folderContent.previousElementSibling.querySelector('.folder-icon');
+      if (folderIcon) {
+        folderIcon.classList.toggle('expanded');
+      }
+    }
+  }
+
+  // Load files when page loads
+  document.addEventListener('DOMContentLoaded', loadMediaFiles);
+  </script>
+</body>
+</html>
